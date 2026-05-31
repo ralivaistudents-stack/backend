@@ -37,6 +37,21 @@ const obtenerNotaPorId = async (req, res) => {
     }
 };
 
+const actualizarNota = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const datosActualizados = req.body;
+        const notaActualizada = await Nota.findByIdAndUpdate(id, datosActualizados, { new: true, runValidators: true });
+        if (!notaActualizada) {
+            return res.status(404).json({ mensaje: 'Nota no encontrada para actualizar' });
+        }
+        res.status(200).json({ mensaje: 'Nota actualizada exitosamente', nota: notaActualizada });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ mensaje: 'Error al actualizar la nota' });
+    }
+};
+
 const eliminarNota = async (req, res) => {
     try {
         const { id } = req.params;
@@ -49,4 +64,4 @@ const eliminarNota = async (req, res) => {
     }
 };
 
-module.exports = { crearNota, obtenerNotas, obtenerNotaPorId, eliminarNota };
+module.exports = { crearNota, obtenerNotas, obtenerNotaPorId, actualizarNota, eliminarNota };
